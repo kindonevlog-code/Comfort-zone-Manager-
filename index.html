@@ -1,1 +1,3278 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Comfort Zone Manager</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#070b12;
+  --card:#101722;
+  --card2:#151e2b;
+  --line:#263244;
+  --text:#f5f7fb;
+  --muted:#91a0b5;
+  --blue:#42a5ff;
+  --cyan:#36d9ff;
+  --green:#32d583;
+  --yellow:#ffcc66;
+  --red:#ff6577;
+  --shadow:0 18px 60px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+  min-height:100vh;
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* LOGIN */
+
+.login-wrap{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(66,165,255,.15),transparent 30%),
+    radial-gradient(circle at 90% 80%,rgba(54,217,255,.08),transparent 35%),
+    #070b12;
+}
+
+.login-card{
+  width:100%;
+  max-width:430px;
+  background:rgba(16,23,34,.92);
+  border:1px solid var(--line);
+  border-radius:28px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(20px);
+}
+
+.logo{
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#38a7ff,#0c5ea8);
+  font-size:27px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+.login-card h1{
+  margin:0 0 6px;
+  font-size:28px;
+}
+
+.login-card p{
+  color:var(--muted);
+  margin:0 0 25px;
+}
+
+.mode{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:5px;
+  background:#0a1019;
+  border-radius:14px;
+  margin-bottom:20px;
+}
+
+.mode button{
+  border:0;
+  border-radius:10px;
+  padding:11px;
+  color:var(--muted);
+  background:transparent;
+}
+
+.mode button.active{
+  background:#1d2a3b;
+  color:#fff;
+}
+
+label{
+  display:block;
+  color:#b8c4d4;
+  font-size:13px;
+  margin:14px 0 7px;
+}
+
+input,select,textarea{
+  width:100%;
+  border:1px solid var(--line);
+  outline:none;
+  background:#0b121c;
+  color:#fff;
+  border-radius:13px;
+  padding:13px 14px;
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+}
+
+.primary{
+  width:100%;
+  border:0;
+  padding:14px;
+  border-radius:14px;
+  margin-top:18px;
+  background:linear-gradient(135deg,#42a5ff,#1777c8);
+  color:#fff;
+  font-weight:800;
+}
+
+.secondary{
+  border:1px solid var(--line);
+  background:#111a27;
+  color:#fff;
+  border-radius:12px;
+  padding:11px 14px;
+}
+
+.danger{
+  border:1px solid rgba(255,101,119,.3);
+  background:rgba(255,101,119,.08);
+  color:#ff8b99;
+  border-radius:12px;
+  padding:11px 14px;
+}
+
+.small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* APP */
+
+.app{
+  min-height:100vh;
+  display:none;
+}
+
+.topbar{
+  height:70px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  background:rgba(7,11,18,.88);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+}
+
+.brand-icon{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#42a5ff,#176fc0);
+}
+
+.user-chip{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#26364b;
+  font-weight:800;
+}
+
+.main{
+  max-width:1250px;
+  margin:auto;
+  padding:22px;
+}
+
+.hero{
+  padding:24px;
+  border-radius:24px;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(circle at 90% 20%,rgba(66,165,255,.17),transparent 30%),
+    linear-gradient(145deg,#111a27,#0c121b);
+  margin-bottom:18px;
+}
+
+.hero h2{
+  margin:0;
+  font-size:28px;
+}
+
+.hero p{
+  color:var(--muted);
+  margin:7px 0 0;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.stat{
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--card);
+}
+
+.stat .icon{
+  font-size:21px;
+}
+
+.stat .value{
+  font-size:25px;
+  font-weight:900;
+  margin-top:8px;
+}
+
+.stat .name{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  margin-bottom:14px;
+}
+
+.tab{
+  white-space:nowrap;
+  border:1px solid var(--line);
+  background:#0e1621;
+  color:#aebacc;
+  padding:11px 14px;
+  border-radius:12px;
+}
+
+.tab.active{
+  background:#193450;
+  border-color:#2d71a9;
+  color:#fff;
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+.panel h3{
+  margin:0 0 15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.form-actions{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.form-actions button{
+  width:auto;
+  margin:0;
+}
+
+.card-list{
+  display:grid;
+  gap:10px;
+}
+
+.item{
+  border:1px solid var(--line);
+  background:#0d151f;
+  border-radius:16px;
+  padding:15px;
+}
+
+.item-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.item-title{
+  font-weight:800;
+}
+
+.meta{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.pending{
+  color:#ffd479;
+  background:rgba(255,204,102,.1);
+}
+
+.approved,.paid{
+  color:#55e49a;
+  background:rgba(50,213,131,.1);
+}
+
+.rejected{
+  color:#ff8291;
+  background:rgba(255,101,119,.1);
+}
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+
+.photo-box{
+  height:170px;
+  border:1px dashed #34445a;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#09101a;
+  color:var(--muted);
+}
+
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.invoice{
+  background:#fff;
+  color:#111;
+  padding:25px;
+  border-radius:3px;
+  max-width:900px;
+  margin:auto;
+}
+
+.invoice-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid #222;
+}
+
+.invoice-box{
+  padding:16px;
+  border-right:1px solid #222;
+  border-bottom:1px solid #222;
+}
+
+.invoice-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+}
+
+.invoice-table th,
+.invoice-table td{
+  border:1px solid #222;
+  padding:10px;
+  text-align:left;
+}
+
+.invoice-total{
+  margin-left:auto;
+  max-width:360px;
+  border:1px solid #222;
+  margin-top:0;
+}
+
+.invoice-total div{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-bottom:1px solid #222;
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  z-index:100;
+  background:#182333;
+  border:1px solid #33445b;
+  padding:12px 18px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  display:none;
+}
+
+@media(max-width:800px){
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .grid,.grid3{
+    grid-template-columns:1fr;
+  }
+
+  .main{
+    padding:14px;
+  }
+
+  .topbar{
+    padding:0 12px;
+  }
+
+  .brand span{
+    display:none;
+  }
+
+  .invoice-header{
+    grid-template-columns:1fr;
+  }
+
+  .invoice{
+    padding:14px;
+    overflow-x:auto;
+  }
+}
+
+@media(max-width:500px){
+  .login-card{
+    padding:22px;
+  }
+
+  .stats{
+    gap:8px;
+  }
+
+  .stat{
+    padding:13px;
+  }
+
+  .stat .value{
+    font-size:20px;
+  }
+
+  .photo-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media print{
+  body *{
+    visibility:hidden;
+  }
+
+  #invoicePrint,
+  #invoicePrint *{
+    visibility:visible;
+  }
+
+  #invoicePrint{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN
+===================================================== -->
+
+<div id="loginScreen" class="login-wrap">
+
+  <div class="login-card">
+
+    <div class="logo">CZ</div>
+
+    <h1>Comfort Zone</h1>
+    <p>Service Centre Management</p>
+
+    <div class="mode">
+      <button id="bossMode" class="active" onclick="setLoginMode('boss')">
+        👑 Boss
+      </button>
+
+      <button id="staffMode" onclick="setLoginMode('staff')">
+        👨‍🔧 Staff
+      </button>
+    </div>
+
+    <div id="loginForm">
+
+      <label>Email</label>
+      <input
+        id="loginEmail"
+        type="email"
+        placeholder="Enter email"
+        autocomplete="email"
+      >
+
+      <label>Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+      >
+
+      <button class="primary" onclick="login()">
+        Login
+      </button>
+
+      <div id="loginMsg" class="small" style="margin-top:14px"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     APP
+===================================================== -->
+
+<div id="app" class="app">
+
+  <header class="topbar">
+
+    <div class="brand">
+      <div class="brand-icon">CZ</div>
+      <span>Comfort Zone Manager</span>
+    </div>
+
+    <div class="user-chip">
+
+      <div>
+        <div id="userName" style="font-size:13px;font-weight:800">
+          User
+        </div>
+
+        <div id="userRole" class="small">
+          Staff
+        </div>
+      </div>
+
+      <div id="userAvatar" class="avatar">U</div>
+
+      <button class="secondary" onclick="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main class="main">
+
+    <div class="hero">
+      <h2 id="welcomeTitle">Good evening 👋</h2>
+      <p id="welcomeText">
+        Keep your service centre organised.
+      </p>
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+      <div class="stat">
+        <div class="icon">💰</div>
+        <div id="statMoney" class="value">₹0</div>
+        <div class="name">Pending Payments</div>
+      </div>
+
+      <div class="stat">
+        <div class="icon">⛽</div>
+        <div id="statExpenses" class="value">₹0</div>
+        <div class="name">Pending Expenses</div>
+      </div>
+
+      <div class="stat">
+        <div class="icon">🧾</div>
+        <div id="statCollections" class="value">₹0</div>
+        <div class="name">Customer Collections</div>
+      </div>
+
+      <div class="stat">
+        <div class="icon">🔧</div>
+        <div id="statInstallations" class="value">0</div>
+        <div class="name">Installations</div>
+      </div>
+
+    </div>
+
+
+    <!-- BOSS TABS -->
+
+    <div id="bossTabs" class="tabs hidden">
+
+      <button class="tab active" onclick="showBossTab('overview',this)">
+        📊 Overview
+      </button>
+
+      <button class="tab" onclick="showBossTab('approvals',this)">
+        ✅ Approvals
+      </button>
+
+      <button class="tab" onclick="showBossTab('staff',this)">
+        👥 Staff
+      </button>
+
+      <button class="tab" onclick="showBossTab('invoice',this)">
+        🧾 Invoice
+      </button>
+
+      <button class="tab" onclick="showBossTab('records',this)">
+        📒 Records
+      </button>
+
+    </div>
+
+
+    <!-- STAFF TABS -->
+
+    <div id="staffTabs" class="tabs hidden">
+
+      <button class="tab active" onclick="showStaffTab('home',this)">
+        🏠 Home
+      </button>
+
+      <button class="tab" onclick="showStaffTab('expense',this)">
+        💸 Expense
+      </button>
+
+      <button class="tab" onclick="showStaffTab('collection',this)">
+        💵 Customer Money
+      </button>
+
+      <button class="tab" onclick="showStaffTab('installation',this)">
+        🔧 Installation
+      </button>
+
+      <button class="tab" onclick="showStaffTab('request',this)">
+        💬 Boss Request
+      </button>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div id="content"></div>
+
+  </main>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =====================================================
+   SUPABASE
+===================================================== */
+
+const SUPABASE_URL =
+  "https://baxqbefyjafxpmemenhh.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_p1K4Wd4wKr0L11oC0Hu8rw_WW8PRckE";
+
+const { createClient } =
+  supabase;
+
+const db =
+  createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let currentUser = null;
+let currentProfile = null;
+let loginMode = "boss";
+
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+function toast(message){
+
+  const el =
+    document.getElementById("toast");
+
+  el.textContent = message;
+  el.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer =
+    setTimeout(()=>{
+      el.style.display = "none";
+    },3000);
+}
+
+
+function money(value){
+
+  return new Intl.NumberFormat(
+    "en-IN",
+    {
+      style:"currency",
+      currency:"INR",
+      maximumFractionDigits:2
+    }
+  ).format(Number(value || 0));
+
+}
+
+
+function esc(value){
+
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+function statusBadge(status){
+
+  return `
+    <span class="badge ${esc(status)}">
+      ${esc(status).toUpperCase()}
+    </span>
+  `;
+
+}
+
+
+function empty(text="No records found"){
+
+  return `
+    <div class="empty">
+      ${esc(text)}
+    </div>
+  `;
+
+}
+
+
+/* =====================================================
+   LOGIN MODE
+===================================================== */
+
+function setLoginMode(mode){
+
+  loginMode = mode;
+
+  document
+    .getElementById("bossMode")
+    .classList.toggle("active",mode==="boss");
+
+  document
+    .getElementById("staffMode")
+    .classList.toggle("active",mode==="staff");
+
+  document
+    .getElementById("loginEmail")
+    .value = "";
+
+  document
+    .getElementById("loginPassword")
+    .value = "";
+
+  document
+    .getElementById("loginMsg")
+    .textContent = "";
+
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+async function login(){
+
+  const email =
+    document
+      .getElementById("loginEmail")
+      .value
+      .trim();
+
+  const password =
+    document
+      .getElementById("loginPassword")
+      .value;
+
+  const msg =
+    document.getElementById("loginMsg");
+
+  if(!email || !password){
+
+    msg.textContent =
+      "Email and password required.";
+
+    return;
+  }
+
+  msg.textContent = "Logging in...";
+
+  const {data,error} =
+    await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+  if(error){
+
+    msg.textContent =
+      error.message;
+
+    return;
+  }
+
+  currentUser =
+    data.user;
+
+  await loadProfile();
+
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+async function loadProfile(){
+
+  const {data,error} =
+    await db
+      .from("profiles")
+      .select("*")
+      .eq("id",currentUser.id)
+      .single();
+
+  if(error || !data){
+
+    await db.auth.signOut();
+
+    document
+      .getElementById("loginMsg")
+      .textContent =
+      "Profile not found. Contact Boss.";
+
+    return;
+  }
+
+  currentProfile = data;
+
+  if(!data.active){
+
+    await db.auth.signOut();
+
+    document
+      .getElementById("loginMsg")
+      .textContent =
+      "Your account is inactive. Contact Boss.";
+
+    return;
+  }
+
+  if(loginMode !== data.role){
+
+    await db.auth.signOut();
+
+    document
+      .getElementById("loginMsg")
+      .textContent =
+      "Wrong login type selected.";
+
+    return;
+  }
+
+  openApp();
+
+}
+
+
+/* =====================================================
+   OPEN APP
+===================================================== */
+
+function openApp(){
+
+  document
+    .getElementById("loginScreen")
+    .classList.add("hidden");
+
+  document
+    .getElementById("app")
+    .style.display = "block";
+
+  document
+    .getElementById("userName")
+    .textContent =
+    currentProfile.full_name;
+
+  document
+    .getElementById("userRole")
+    .textContent =
+    currentProfile.role === "boss"
+      ? "Boss"
+      : `${currentProfile.employee_type || "Staff"}`;
+
+  document
+    .getElementById("userAvatar")
+    .textContent =
+    currentProfile.full_name
+      .charAt(0)
+      .toUpperCase();
+
+  if(currentProfile.role === "boss"){
+
+    document
+      .getElementById("bossTabs")
+      .classList.remove("hidden");
+
+    document
+      .getElementById("staffTabs")
+      .classList.add("hidden");
+
+    showBossTab("overview");
+
+  }else{
+
+    document
+      .getElementById("staffTabs")
+      .classList.remove("hidden");
+
+    document
+      .getElementById("bossTabs")
+      .classList.add("hidden");
+
+    showStaffTab("home");
+
+  }
+
+  refreshStats();
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logout(){
+
+  await db.auth.signOut();
+
+  currentUser = null;
+  currentProfile = null;
+
+  document
+    .getElementById("app")
+    .style.display = "none";
+
+  document
+    .getElementById("loginScreen")
+    .classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+async function refreshStats(){
+
+  if(!currentProfile)
+    return;
+
+  let moneyQuery =
+    db
+      .from("payment_requests")
+      .select("amount")
+      .eq("status","pending");
+
+  let expenseQuery =
+    db
+      .from("expenses")
+      .select("amount")
+      .eq("status","pending");
+
+  let collectionQuery =
+    db
+      .from("collections")
+      .select("amount")
+      .eq("status","pending");
+
+  let installQuery =
+    db
+      .from("installations")
+      .select("id");
+
+  if(currentProfile.role === "staff"){
+
+    moneyQuery =
+      moneyQuery.eq(
+        "staff_id",
+        currentUser.id
+      );
+
+    expenseQuery =
+      expenseQuery.eq(
+        "staff_id",
+        currentUser.id
+      );
+
+    collectionQuery =
+      collectionQuery.eq(
+        "staff_id",
+        currentUser.id
+      );
+
+    installQuery =
+      installQuery.eq(
+        "staff_id",
+        currentUser.id
+      );
+
+  }
+
+  const [
+    moneyRes,
+    expenseRes,
+    collectionRes,
+    installRes
+  ] =
+    await Promise.all([
+      moneyQuery,
+      expenseQuery,
+      collectionQuery,
+      installQuery
+    ]);
+
+  const moneyTotal =
+    (moneyRes.data || [])
+      .reduce(
+        (sum,row)=>sum+Number(row.amount),
+        0
+      );
+
+  const expenseTotal =
+    (expenseRes.data || [])
+      .reduce(
+        (sum,row)=>sum+Number(row.amount),
+        0
+      );
+
+  const collectionTotal =
+    (collectionRes.data || [])
+      .reduce(
+        (sum,row)=>sum+Number(row.amount),
+        0
+      );
+
+  document
+    .getElementById("statMoney")
+    .textContent =
+    money(moneyTotal);
+
+  document
+    .getElementById("statExpenses")
+    .textContent =
+    money(expenseTotal);
+
+  document
+    .getElementById("statCollections")
+    .textContent =
+    money(collectionTotal);
+
+  document
+    .getElementById("statInstallations")
+    .textContent =
+    installRes.data?.length || 0;
+
+}
+
+
+/* =====================================================
+   BOSS TABS
+===================================================== */
+
+async function showBossTab(tab,button){
+
+  document
+    .querySelectorAll("#bossTabs .tab")
+    .forEach(x=>x.classList.remove("active"));
+
+  if(button)
+    button.classList.add("active");
+
+  const content =
+    document.getElementById("content");
+
+  if(tab === "overview"){
+
+    content.innerHTML = `
+      <div class="panel">
+        <h3>👑 Boss Control Centre</h3>
+        <p class="small">
+          Yahan se staff, expenses, collections,
+          installations aur invoices manage karo.
+        </p>
+
+        <div class="grid3">
+
+          <button class="secondary"
+            onclick="showBossTab('approvals')">
+            ✅ Pending Approvals
+          </button>
+
+          <button class="secondary"
+            onclick="showBossTab('staff')">
+            👥 Manage Staff
+          </button>
+
+          <button class="secondary"
+            onclick="showBossTab('invoice')">
+            🧾 Create GST Invoice
+          </button>
+
+        </div>
+      </div>
+    `;
+
+    return;
+  }
+
+  if(tab === "approvals"){
+
+    await renderApprovals();
+    return;
+  }
+
+  if(tab === "staff"){
+
+    await renderStaff();
+    return;
+  }
+
+  if(tab === "invoice"){
+
+    renderInvoice();
+    return;
+  }
+
+  if(tab === "records"){
+
+    await renderRecords();
+    return;
+  }
+
+}
+
+
+/* =====================================================
+   APPROVALS
+===================================================== */
+
+async function renderApprovals(){
+
+  const content =
+    document.getElementById("content");
+
+  content.innerHTML =
+    `<div class="panel"><h3>Loading approvals...</h3></div>`;
+
+  const [
+    payments,
+    expenses,
+    collections,
+    installations
+  ] =
+    await Promise.all([
+
+      db
+        .from("payment_requests")
+        .select("*,profiles(full_name)")
+        .eq("status","pending")
+        .order("created_at",{ascending:false}),
+
+      db
+        .from("expenses")
+        .select("*,profiles(full_name)")
+        .eq("status","pending")
+        .order("created_at",{ascending:false}),
+
+      db
+        .from("collections")
+        .select("*,profiles(full_name)")
+        .eq("status","pending")
+        .order("created_at",{ascending:false}),
+
+      db
+        .from("installations")
+        .select("*,profiles(full_name)")
+        .eq("status","pending")
+        .order("created_at",{ascending:false})
+
+    ]);
+
+  let html = "";
+
+  html += `
+    <div class="panel">
+      <h3>💸 Payment Requests</h3>
+      <div class="card-list">
+  `;
+
+  if(!payments.data?.length){
+
+    html += empty("No pending payment requests.");
+
+  }else{
+
+    payments.data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+            <div>
+              <div class="item-title">
+                ${esc(x.profiles?.full_name)}
+              </div>
+
+              <div class="meta">
+                ${esc(x.category)} · ${esc(x.reason)}
+              </div>
+            </div>
+
+            <strong>${money(x.amount)}</strong>
+          </div>
+
+          <div class="form-actions">
+
+            <button class="primary"
+              onclick="approvePayment('${x.id}')">
+              Approve & Pay
+            </button>
+
+            <button class="danger"
+              onclick="rejectPayment('${x.id}')">
+              Reject
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `</div></div>`;
+
+
+  html += `
+    <div class="panel">
+      <h3>⛽ Expenses</h3>
+      <div class="card-list">
+  `;
+
+  if(!expenses.data?.length){
+
+    html += empty("No pending expenses.");
+
+  }else{
+
+    expenses.data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+
+            <div>
+              <div class="item-title">
+                ${esc(x.profiles?.full_name)}
+              </div>
+
+              <div class="meta">
+                ${esc(x.category)} ·
+                ${esc(x.description || "")}
+              </div>
+            </div>
+
+            <strong>${money(x.amount)}</strong>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button class="primary"
+              onclick="approveExpense('${x.id}')">
+              Approve
+            </button>
+
+            <button class="danger"
+              onclick="rejectExpense('${x.id}')">
+              Reject
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `</div></div>`;
+
+
+  html += `
+    <div class="panel">
+      <h3>💵 Customer Collections</h3>
+      <div class="card-list">
+  `;
+
+  if(!collections.data?.length){
+
+    html += empty("No pending collections.");
+
+  }else{
+
+    collections.data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+
+            <div>
+              <div class="item-title">
+                ${esc(x.customer_name)}
+              </div>
+
+              <div class="meta">
+                Staff: ${esc(x.profiles?.full_name)}
+                · ${esc(x.payment_method || "")}
+              </div>
+            </div>
+
+            <strong>${money(x.amount)}</strong>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button class="primary"
+              onclick="approveCollection('${x.id}')">
+              Received
+            </button>
+
+            <button class="danger"
+              onclick="rejectCollection('${x.id}')">
+              Reject
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `</div></div>`;
+
+
+  html += `
+    <div class="panel">
+      <h3>🔧 Installations</h3>
+      <div class="card-list">
+  `;
+
+  if(!installations.data?.length){
+
+    html += empty("No pending installations.");
+
+  }else{
+
+    installations.data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+
+            <div>
+              <div class="item-title">
+                ${esc(x.customer_name)}
+              </div>
+
+              <div class="meta">
+                Staff: ${esc(x.profiles?.full_name)}
+                · ${esc(x.capacity || "")}
+              </div>
+            </div>
+
+            ${statusBadge(x.status)}
+
+          </div>
+
+          <div class="photo-grid">
+
+            <div class="photo-box">
+              ${
+                x.indoor_photo_url
+                ? `<img src="${x.indoor_photo_url}">`
+                : "No indoor photo"
+              }
+            </div>
+
+            <div class="photo-box">
+              ${
+                x.outdoor_photo_url
+                ? `<img src="${x.outdoor_photo_url}">`
+                : "No outdoor photo"
+              }
+            </div>
+
+          </div>
+
+          <div class="meta">
+            Indoor: ${esc(x.indoor_serial || "-")}
+            <br>
+            Outdoor: ${esc(x.outdoor_serial || "-")}
+          </div>
+
+          <div class="form-actions">
+
+            <button class="primary"
+              onclick="approveInstallation('${x.id}')">
+              Approve
+            </button>
+
+            <button class="danger"
+              onclick="rejectInstallation('${x.id}')">
+              Reject
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `</div></div>`;
+
+  content.innerHTML = html;
+
+}
+
+
+/* =====================================================
+   APPROVE / REJECT
+===================================================== */
+
+async function approvePayment(id){
+
+  const {error} =
+    await db
+      .from("payment_requests")
+      .update({
+        status:"paid",
+        payment_method:"cash",
+        paid_at:new Date().toISOString()
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Payment marked as paid ✅");
+
+  refreshStats();
+  renderApprovals();
+
+}
+
+
+async function rejectPayment(id){
+
+  const reason =
+    prompt("Reason for rejection?") || "Rejected by Boss";
+
+  const {error} =
+    await db
+      .from("payment_requests")
+      .update({
+        status:"rejected",
+        rejection_reason:reason
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Request rejected");
+
+  renderApprovals();
+
+}
+
+
+async function approveExpense(id){
+
+  const {error} =
+    await db
+      .from("expenses")
+      .update({
+        status:"approved",
+        approved_by:currentUser.id,
+        approved_at:new Date().toISOString()
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Expense approved ✅");
+
+  refreshStats();
+  renderApprovals();
+
+}
+
+
+async function rejectExpense(id){
+
+  const reason =
+    prompt("Reason for rejection?") || "Rejected by Boss";
+
+  const {error} =
+    await db
+      .from("expenses")
+      .update({
+        status:"rejected",
+        rejection_reason:reason
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Expense rejected");
+
+  renderApprovals();
+
+}
+
+
+async function approveCollection(id){
+
+  const {error} =
+    await db
+      .from("collections")
+      .update({
+        status:"approved",
+        approved_by:currentUser.id,
+        approved_at:new Date().toISOString()
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Collection received ✅");
+
+  refreshStats();
+  renderApprovals();
+
+}
+
+
+async function rejectCollection(id){
+
+  const reason =
+    prompt("Reason for rejection?") || "Rejected by Boss";
+
+  const {error} =
+    await db
+      .from("collections")
+      .update({
+        status:"rejected",
+        rejection_reason:reason
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  renderApprovals();
+
+}
+
+
+async function approveInstallation(id){
+
+  const {error} =
+    await db
+      .from("installations")
+      .update({
+        status:"approved",
+        approved_by:currentUser.id,
+        approved_at:new Date().toISOString()
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Installation approved ✅");
+
+  refreshStats();
+  renderApprovals();
+
+}
+
+
+async function rejectInstallation(id){
+
+  const reason =
+    prompt("Reason for rejection?") || "Rejected by Boss";
+
+  const {error} =
+    await db
+      .from("installations")
+      .update({
+        status:"rejected",
+        rejection_reason:reason
+      })
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  renderApprovals();
+
+}
+
+
+/* =====================================================
+   STAFF MANAGEMENT
+===================================================== */
+
+async function renderStaff(){
+
+  const content =
+    document.getElementById("content");
+
+  const {data,error} =
+    await db
+      .from("profiles")
+      .select("*")
+      .order("created_at",{ascending:false});
+
+  if(error){
+
+    content.innerHTML =
+      `<div class="panel">${esc(error.message)}</div>`;
+
+    return;
+  }
+
+  let html = `
+    <div class="panel">
+
+      <h3>👥 Staff</h3>
+
+      <p class="small">
+        Staff accounts ko yahan monitor karo.
+        New authentication account Supabase Authentication
+        se create kiya ja sakta hai.
+      </p>
+
+      <div class="card-list">
+  `;
+
+  if(!data?.length){
+
+    html += empty();
+
+  }else{
+
+    data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+
+            <div>
+              <div class="item-title">
+                ${esc(x.full_name)}
+              </div>
+
+              <div class="meta">
+                ${esc(x.employee_type || "Staff")}
+                · ${x.active ? "Active" : "Inactive"}
+              </div>
+            </div>
+
+            ${statusBadge(
+              x.active ? "approved" : "rejected"
+            )}
+
+          </div>
+
+          ${
+            x.role !== "boss"
+            ? `
+              <div class="form-actions">
+
+                <button class="secondary"
+                  onclick="toggleStaff('${x.id}',${!x.active})">
+                  ${x.active ? "Deactivate" : "Activate"}
+                </button>
+
+              </div>
+            `
+            : ""
+          }
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `
+      </div>
+    </div>
+  `;
+
+  content.innerHTML = html;
+
+}
+
+
+async function toggleStaff(id,active){
+
+  const {error} =
+    await db
+      .from("profiles")
+      .update({active})
+      .eq("id",id);
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast(active ? "Staff activated" : "Staff deactivated");
+
+  renderStaff();
+
+}
+
+
+/* =====================================================
+   INVOICE
+===================================================== */
+
+function renderInvoice(){
+
+  const content =
+    document.getElementById("content");
+
+  content.innerHTML = `
+
+    <div class="panel">
+
+      <h3>🧾 GST Tax Invoice</h3>
+
+      <div class="grid">
+
+        <div>
+
+          <label>Invoice Number</label>
+          <input id="invNo"
+            value="${new Date().getTime().toString().slice(-6)}">
+
+          <label>Customer Name</label>
+          <input id="invCustomer"
+            placeholder="Customer / Company name">
+
+          <label>Customer Address</label>
+          <textarea id="invAddress"
+            placeholder="Billing address"></textarea>
+
+          <label>Customer GSTIN</label>
+          <input id="invGstin"
+            placeholder="Optional">
+
+        </div>
+
+        <div>
+
+          <label>Invoice Date</label>
+          <input id="invDate"
+            type="date"
+            value="${new Date().toISOString().slice(0,10)}">
+
+          <label>Item Name</label>
+          <input id="invItem"
+            placeholder="AC service / repair">
+
+          <label>HSN / SAC</label>
+          <input id="invHsn"
+            placeholder="-">
+
+          <label>Quantity</label>
+          <input id="invQty"
+            type="number"
+            value="1"
+            min="1">
+
+          <label>Price / Unit ₹</label>
+          <input id="invPrice"
+            type="number"
+            value="0"
+            min="0">
+
+        </div>
+
+      </div>
+
+      <div class="grid">
+
+        <div>
+          <label>CGST %</label>
+          <input id="invCgst"
+            type="number"
+            value="0">
+        </div>
+
+        <div>
+          <label>SGST %</label>
+          <input id="invSgst"
+            type="number"
+            value="0">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+
+        <button class="primary"
+          onclick="generateInvoice()">
+          Generate Invoice
+        </button>
+
+        <button class="secondary"
+          onclick="printInvoice()">
+          🖨️ Print / Save PDF
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="invoicePreview"></div>
+
+  `;
+
+}
+
+
+function numberWords(n){
+
+  n = Math.round(Number(n));
+
+  if(n===0) return "Zero";
+
+  const ones=[
+    "",
+    "One",
+    "Two",
+    "Three",
+    "Four",
+    "Five",
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten",
+    "Eleven",
+    "Twelve",
+    "Thirteen",
+    "Fourteen",
+    "Fifteen",
+    "Sixteen",
+    "Seventeen",
+    "Eighteen",
+    "Nineteen"
+  ];
+
+  const tens=[
+    "",
+    "",
+    "Twenty",
+    "Thirty",
+    "Forty",
+    "Fifty",
+    "Sixty",
+    "Seventy",
+    "Eighty",
+    "Ninety"
+  ];
+
+  function under100(x){
+
+    if(x<20)
+      return ones[x];
+
+    return tens[Math.floor(x/10)] +
+      (x%10 ? " "+ones[x%10] : "");
+
+  }
+
+  function under1000(x){
+
+    if(x<100)
+      return under100(x);
+
+    return ones[Math.floor(x/100)] +
+      " Hundred" +
+      (x%100 ? " "+under100(x%100) : "");
+
+  }
+
+  let result="";
+
+  if(n>=10000000){
+
+    result += under100(n/10000000|0)+" Crore ";
+
+    n%=10000000;
+
+  }
+
+  if(n>=100000){
+
+    result += under100(n/100000|0)+" Lakh ";
+
+    n%=100000;
+
+  }
+
+  if(n>=1000){
+
+    result += under100(n/1000|0)+" Thousand ";
+
+    n%=1000;
+
+  }
+
+  if(n>0)
+    result += under1000(n);
+
+  return result.trim();
+
+}
+
+
+function generateInvoice(){
+
+  const no =
+    document.getElementById("invNo").value;
+
+  const customer =
+    document.getElementById("invCustomer").value;
+
+  const address =
+    document.getElementById("invAddress").value;
+
+  const gstin =
+    document.getElementById("invGstin").value;
+
+  const date =
+    document.getElementById("invDate").value;
+
+  const item =
+    document.getElementById("invItem").value;
+
+  const hsn =
+    document.getElementById("invHsn").value || "-";
+
+  const qty =
+    Number(document.getElementById("invQty").value || 1);
+
+  const price =
+    Number(document.getElementById("invPrice").value || 0);
+
+  const cgstRate =
+    Number(document.getElementById("invCgst").value || 0);
+
+  const sgstRate =
+    Number(document.getElementById("invSgst").value || 0);
+
+  const subtotal =
+    qty * price;
+
+  const cgst =
+    subtotal * cgstRate / 100;
+
+  const sgst =
+    subtotal * sgstRate / 100;
+
+  const total =
+    subtotal + cgst + sgst;
+
+  document.getElementById("invoicePreview").innerHTML = `
+
+    <div id="invoicePrint" class="invoice">
+
+      <h1 style="text-align:center">
+        Tax Invoice
+      </h1>
+
+      <div class="invoice-header">
+
+        <div class="invoice-box">
+
+          <h2 style="margin-top:0">
+            COMFORT ZONE
+          </h2>
+
+          <b>DAIKIN SERVICE CENTRE</b>
+
+          <p>
+            Main Road, Ranchi<br>
+            Jharkhand<br>
+            Phone: 9304374396
+          </p>
+
+          <b>GSTIN: 20DEKPR7250L1Z6</b>
+
+        </div>
+
+        <div class="invoice-box">
+
+          <b>Invoice No:</b> ${esc(no)}
+
+          <br><br>
+
+          <b>Date:</b> ${esc(date)}
+
+          <br><br>
+
+          <b>State:</b> 20 - Jharkhand
+
+        </div>
+
+      </div>
+
+
+      <div class="invoice-header"
+        style="margin-top:0">
+
+        <div class="invoice-box">
+
+          <b>Bill To:</b>
+
+          <h3>${esc(customer || "-")}</h3>
+
+          <p>${esc(address || "-")}</p>
+
+          <b>GSTIN:</b>
+          ${esc(gstin || "-")}
+
+        </div>
+
+        <div class="invoice-box">
+
+          <b>Invoice Details</b>
+
+          <p>
+            Invoice No: ${esc(no)}
+          </p>
+
+          <p>
+            Date: ${esc(date)}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <table class="invoice-table">
+
+        <thead>
+
+          <tr>
+            <th>#</th>
+            <th>Item Name</th>
+            <th>HSN/SAC</th>
+            <th>Quantity</th>
+            <th>Price / Unit</th>
+            <th>Amount</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>1</td>
+
+            <td>
+              ${esc(item || "Service")}
+            </td>
+
+            <td>
+              ${esc(hsn)}
+            </td>
+
+            <td>
+              ${qty}
+            </td>
+
+            <td>
+              ${money(price)}
+            </td>
+
+            <td>
+              ${money(subtotal)}
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td colspan="3"></td>
+
+            <td>
+              <b>Total</b>
+            </td>
+
+            <td></td>
+
+            <td>
+              <b>${money(subtotal)}</b>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+
+      <div class="invoice-total">
+
+        <div>
+          <span>Sub Total</span>
+          <b>${money(subtotal)}</b>
+        </div>
+
+        <div>
+          <span>CGST (${cgstRate}%)</span>
+          <b>${money(cgst)}</b>
+        </div>
+
+        <div>
+          <span>SGST (${sgstRate}%)</span>
+          <b>${money(sgst)}</b>
+        </div>
+
+        <div>
+          <span>Total</span>
+          <b>${money(total)}</b>
+        </div>
+
+        <div style="display:block">
+
+          <b>Invoice Amount In Words:</b>
+
+          <br>
+
+          ${numberWords(total)} Rupees only
+
+        </div>
+
+      </div>
+
+
+      <div style="
+        border:1px solid #222;
+        padding:14px;
+        margin-top:20px;
+      ">
+
+        <b>Terms And Conditions:</b>
+
+        <p>
+          Thank you for doing business with us.
+        </p>
+
+      </div>
+
+
+      <div style="
+        border:1px solid #222;
+        margin-top:20px;
+        padding:30px;
+        text-align:right;
+      ">
+
+        <b>For COMFORT ZONE</b>
+
+        <br><br><br>
+
+        Authorized Signatory
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  saveInvoiceToDatabase({
+    no,
+    customer,
+    address,
+    gstin,
+    date,
+    subtotal,
+    cgst,
+    sgst,
+    total,
+    item,
+    hsn,
+    qty,
+    price
+  });
+
+}
+
+
+async function saveInvoiceToDatabase(x){
+
+  const {data,error} =
+    await db
+      .from("invoices")
+      .insert({
+        invoice_number:x.no,
+        customer_name:x.customer,
+        customer_address:x.address,
+        customer_gstin:x.gstin,
+        invoice_date:x.date,
+        subtotal:x.subtotal,
+        cgst:x.cgst,
+        sgst:x.sgst,
+        total:x.total,
+        created_by:currentUser.id
+      })
+      .select()
+      .single();
+
+  if(error){
+
+    toast("Invoice preview created. Database save failed.");
+
+    return;
+
+  }
+
+  await db
+    .from("invoice_items")
+    .insert({
+      invoice_id:data.id,
+      item_name:x.item,
+      hsn_sac:x.hsn,
+      quantity:x.qty,
+      unit_price:x.price,
+      amount:x.subtotal
+    });
+
+  toast("Invoice saved successfully ✅");
+
+}
+
+
+function printInvoice(){
+
+  if(!document.getElementById("invoicePrint")){
+
+    toast("First generate the invoice.");
+
+    return;
+  }
+
+  window.print();
+
+}
+
+
+/* =====================================================
+   RECORDS
+===================================================== */
+
+async function renderRecords(){
+
+  const content =
+    document.getElementById("content");
+
+  const {data,error} =
+    await db
+      .from("collections")
+      .select("*,profiles(full_name)")
+      .order("created_at",{ascending:false})
+      .limit(50);
+
+  if(error){
+
+    content.innerHTML =
+      `<div class="panel">${esc(error.message)}</div>`;
+
+    return;
+
+  }
+
+  let html = `
+    <div class="panel">
+
+      <h3>📒 Customer Collection History</h3>
+
+      <div class="card-list">
+  `;
+
+  if(!data?.length){
+
+    html += empty();
+
+  }else{
+
+    data.forEach(x=>{
+
+      html += `
+        <div class="item">
+
+          <div class="item-head">
+
+            <div>
+              <div class="item-title">
+                ${esc(x.customer_name)}
+              </div>
+
+              <div class="meta">
+                ${esc(x.profiles?.full_name || "")}
+                · ${new Date(x.created_at).toLocaleString("en-IN")}
+              </div>
+            </div>
+
+            <div>
+              <strong>${money(x.amount)}</strong>
+              <br>
+              ${statusBadge(x.status)}
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    });
+
+  }
+
+  html += `
+      </div>
+    </div>
+  `;
+
+  content.innerHTML = html;
+
+}
+
+
+/* =====================================================
+   STAFF TABS
+===================================================== */
+
+function showStaffTab(tab,button){
+
+  document
+    .querySelectorAll("#staffTabs .tab")
+    .forEach(x=>x.classList.remove("active"));
+
+  if(button)
+    button.classList.add("active");
+
+  if(tab==="home")
+    renderStaffHome();
+
+  if(tab==="expense")
+    renderExpenseForm();
+
+  if(tab==="collection")
+    renderCollectionForm();
+
+  if(tab==="installation")
+    renderInstallationForm();
+
+  if(tab==="request")
+    renderRequestForm();
+
+}
+
+
+/* =====================================================
+   STAFF HOME
+===================================================== */
+
+async function renderStaffHome(){
+
+  const content =
+    document.getElementById("content");
+
+  content.innerHTML = `
+
+    <div class="panel">
+
+      <h3>👨‍🔧 My Work Desk</h3>
+
+      <p class="small">
+        Apna daily kaam yahin se submit karo.
+        Boss approval ke baad record final hoga.
+      </p>
+
+      <div class="grid">
+
+        <button class="secondary"
+          onclick="showStaffTab('expense')">
+          💸 Expense Submit
+        </button>
+
+        <button class="secondary"
+          onclick="showStaffTab('collection')">
+          💵 Customer Money
+        </button>
+
+        <button class="secondary"
+          onclick="showStaffTab('installation')">
+          🔧 Installation
+        </button>
+
+        <button class="secondary"
+          onclick="showStaffTab('request')">
+          💬 Boss ko bataye
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =====================================================
+   EXPENSE FORM
+===================================================== */
+
+function renderExpenseForm(){
+
+  document.getElementById("content").innerHTML = `
+
+    <div class="panel">
+
+      <h3>💸 Expense Submit</h3>
+
+      <label>Expense Type</label>
+
+      <select id="expenseCategory">
+
+        <option value="fuel">⛽ Fuel / Tel</option>
+        <option value="food">🍱 Food</option>
+        <option value="parts">🔧 Parts</option>
+        <option value="travel">🚗 Travel</option>
+        <option value="other">📦 Other</option>
+
+      </select>
+
+
+      <label>Amount ₹</label>
+
+      <input
+        id="expenseAmount"
+        type="number"
+        min="1"
+        placeholder="Enter amount">
+
+
+      <label>Description</label>
+
+      <textarea
+        id="expenseDescription"
+        placeholder="Kis kaam ke liye paisa kharch hua?"></textarea>
+
+
+      <button class="primary"
+        onclick="submitExpense()">
+        Submit Expense
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+async function submitExpense(){
+
+  const category =
+    document.getElementById("expenseCategory").value;
+
+  const amount =
+    Number(
+      document.getElementById("expenseAmount").value
+    );
+
+  const description =
+    document.getElementById("expenseDescription").value;
+
+  if(!amount){
+
+    toast("Amount enter karo.");
+    return;
+
+  }
+
+  const {error} =
+    await db
+      .from("expenses")
+      .insert({
+        staff_id:currentUser.id,
+        category,
+        amount,
+        description
+      });
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Expense Boss ko bhej diya ✅");
+
+  refreshStats();
+
+}
+
+
+/* =====================================================
+   CUSTOMER COLLECTION
+===================================================== */
+
+function renderCollectionForm(){
+
+  document.getElementById("content").innerHTML = `
+
+    <div class="panel">
+
+      <h3>💵 Customer se Paisa</h3>
+
+      <label>Customer Name</label>
+
+      <input
+        id="customerName"
+        placeholder="Customer name">
+
+
+      <label>Customer Phone</label>
+
+      <input
+        id="customerPhone"
+        placeholder="Phone number">
+
+
+      <label>Amount ₹</label>
+
+      <input
+        id="collectionAmount"
+        type="number"
+        min="1"
+        placeholder="Amount received">
+
+
+      <label>Payment Method</label>
+
+      <select id="collectionMethod">
+
+        <option value="cash">Cash</option>
+        <option value="upi">UPI</option>
+        <option value="bank">Bank</option>
+
+      </select>
+
+
+      <label>Reference Number</label>
+
+      <input
+        id="collectionReference"
+        placeholder="Optional UPI / transaction reference">
+
+
+      <button class="primary"
+        onclick="submitCollection()">
+        Submit Collection
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+async function submitCollection(){
+
+  const customer =
+    document.getElementById("customerName").value.trim();
+
+  const phone =
+    document.getElementById("customerPhone").value.trim();
+
+  const amount =
+    Number(
+      document.getElementById("collectionAmount").value
+    );
+
+  const method =
+    document.getElementById("collectionMethod").value;
+
+  const reference =
+    document.getElementById("collectionReference").value.trim();
+
+  if(!customer || !amount){
+
+    toast("Customer name aur amount required.");
+
+    return;
+
+  }
+
+  const {error} =
+    await db
+      .from("collections")
+      .insert({
+        staff_id:currentUser.id,
+        customer_name:customer,
+        customer_phone:phone,
+        amount,
+        payment_method:method,
+        reference_number:reference
+      });
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Customer collection Boss ko bhej di ✅");
+
+  refreshStats();
+
+}
+
+
+/* =====================================================
+   INSTALLATION
+===================================================== */
+
+function renderInstallationForm(){
+
+  document.getElementById("content").innerHTML = `
+
+    <div class="panel">
+
+      <h3>🔧 Installation Record</h3>
+
+      <label>Customer Name</label>
+
+      <input id="installCustomer"
+        placeholder="Customer name">
+
+
+      <label>Customer Phone</label>
+
+      <input id="installPhone"
+        placeholder="Phone">
+
+
+      <label>Customer Address</label>
+
+      <textarea id="installAddress"
+        placeholder="Installation address"></textarea>
+
+
+      <div class="grid">
+
+        <div>
+
+          <label>AC Type</label>
+
+          <input id="acType"
+            placeholder="Split / Cassette / etc.">
+
+        </div>
+
+        <div>
+
+          <label>Capacity</label>
+
+          <input id="acCapacity"
+            placeholder="1.5 Ton">
+
+        </div>
+
+      </div>
+
+
+      <div class="grid">
+
+        <div>
+
+          <label>Indoor Serial / Sticker</label>
+
+          <input id="indoorSerial">
+
+          <label>Indoor Machine Photo</label>
+
+          <input
+            id="indoorPhoto"
+            type="file"
+            accept="image/*"
+            onchange="previewPhoto(this,'indoorPreview')">
+
+          <div id="indoorPreview"
+            class="photo-box">
+            Select photo
+          </div>
+
+        </div>
+
+
+        <div>
+
+          <label>Outdoor Serial / Sticker</label>
+
+          <input id="outdoorSerial">
+
+          <label>Outdoor Machine Photo</label>
+
+          <input
+            id="outdoorPhoto"
+            type="file"
+            accept="image/*"
+            onchange="previewPhoto(this,'outdoorPreview')">
+
+          <div id="outdoorPreview"
+            class="photo-box">
+            Select photo
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <label>Notes</label>
+
+      <textarea id="installNotes"
+        placeholder="Anything Boss should know?"></textarea>
+
+
+      <button class="primary"
+        onclick="submitInstallation()">
+        Submit Installation
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+function previewPhoto(input,target){
+
+  const file =
+    input.files?.[0];
+
+  if(!file)
+    return;
+
+  const reader =
+    new FileReader();
+
+  reader.onload = function(){
+
+    document
+      .getElementById(target)
+      .innerHTML =
+      `<img src="${reader.result}">`;
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+
+function resizeImage(file,maxWidth=1200){
+
+  return new Promise((resolve,reject)=>{
+
+    const reader =
+      new FileReader();
+
+    reader.onload = ()=>{
+
+      const img =
+        new Image();
+
+      img.onload = ()=>{
+
+        const ratio =
+          Math.min(
+            1,
+            maxWidth / img.width
+          );
+
+        const canvas =
+          document.createElement("canvas");
+
+        canvas.width =
+          img.width * ratio;
+
+        canvas.height =
+          img.height * ratio;
+
+        const ctx =
+          canvas.getContext("2d");
+
+        ctx.drawImage(
+          img,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        resolve(
+          canvas.toDataURL(
+            "image/jpeg",
+            .72
+          )
+        );
+
+      };
+
+      img.onerror = reject;
+
+      img.src = reader.result;
+
+    };
+
+    reader.onerror = reject;
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
+async function submitInstallation(){
+
+  const customer =
+    document.getElementById("installCustomer").value.trim();
+
+  const phone =
+    document.getElementById("installPhone").value.trim();
+
+  const address =
+    document.getElementById("installAddress").value.trim();
+
+  const acType =
+    document.getElementById("acType").value.trim();
+
+  const capacity =
+    document.getElementById("acCapacity").value.trim();
+
+  const indoorSerial =
+    document.getElementById("indoorSerial").value.trim();
+
+  const outdoorSerial =
+    document.getElementById("outdoorSerial").value.trim();
+
+  const notes =
+    document.getElementById("installNotes").value.trim();
+
+  const indoorFile =
+    document.getElementById("indoorPhoto").files?.[0];
+
+  const outdoorFile =
+    document.getElementById("outdoorPhoto").files?.[0];
+
+  if(!customer){
+
+    toast("Customer name required.");
+
+    return;
+
+  }
+
+  let indoorPhoto = null;
+  let outdoorPhoto = null;
+
+  try{
+
+    if(indoorFile)
+      indoorPhoto =
+        await resizeImage(indoorFile);
+
+    if(outdoorFile)
+      outdoorPhoto =
+        await resizeImage(outdoorFile);
+
+  }catch(e){
+
+    toast("Photo process failed.");
+    return;
+
+  }
+
+  const {error} =
+    await db
+      .from("installations")
+      .insert({
+        staff_id:currentUser.id,
+        customer_name:customer,
+        customer_phone:phone,
+        customer_address:address,
+        ac_type:acType,
+        capacity,
+        indoor_serial:indoorSerial,
+        outdoor_serial:outdoorSerial,
+        indoor_photo_url:indoorPhoto,
+        outdoor_photo_url:outdoorPhoto,
+        notes
+      });
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Installation Boss ko bhej diya ✅");
+
+  refreshStats();
+
+}
+
+
+/* =====================================================
+   BOSS REQUEST
+===================================================== */
+
+function renderRequestForm(){
+
+  document.getElementById("content").innerHTML = `
+
+    <div class="panel">
+
+      <h3>💬 Boss ko Message</h3>
+
+      <label>Subject</label>
+
+      <input
+        id="requestSubject"
+        placeholder="Example: Fuel ke paise chahiye">
+
+
+      <label>Message</label>
+
+      <textarea
+        id="requestMessage"
+        placeholder="Boss ko kya batana hai?"></textarea>
+
+
+      <button class="primary"
+        onclick="submitRequest()">
+        Send to Boss
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+async function submitRequest(){
+
+  const subject =
+    document
+      .getElementById("requestSubject")
+      .value
+      .trim();
+
+  const message =
+    document
+      .getElementById("requestMessage")
+      .value
+      .trim();
+
+  if(!subject || !message){
+
+    toast("Subject aur message required.");
+
+    return;
+
+  }
+
+  const {error} =
+    await db
+      .from("staff_requests")
+      .insert({
+        staff_id:currentUser.id,
+        subject,
+        message
+      });
+
+  if(error){
+
+    toast(error.message);
+    return;
+
+  }
+
+  toast("Boss ko message bhej diya ✅");
+
+}
+
+
+/* =====================================================
+   SESSION CHECK
+===================================================== */
+
+async function init(){
+
+  const {data} =
+    await db.auth.getSession();
+
+  if(data.session){
+
+    currentUser =
+      data.session.user;
+
+    await loadProfile();
+
+  }
+
+}
+
+
+db.auth.onAuthStateChange(
+  async (event,session)=>{
+
+    if(event === "SIGNED_OUT")
+      return;
+
+    if(session && !currentProfile){
+
+      currentUser =
+        session.user;
+
+      await loadProfile();
+
+    }
+
+  }
+);
+
+
+init();
+
+</script>
+
+</body>
+</html>
